@@ -28,7 +28,7 @@ import kotlinx.coroutines.launch
 fun CarHubApp(repo: SettingsRepo) {
     val ctx = LocalContext.current
     val scope = rememberCoroutineScope()
-    val loaded by repo.settings.collectAsStateWithLifecycle<AppSettings, AppSettings?>(initialValue = null)
+    val loaded by repo.settings.collectAsStateWithLifecycle<AppSettings?>(initialValue = null)
     val s = loaded ?: return
 
     val save: (AppSettings) -> Unit = { scope.launch { repo.save(it) } }
