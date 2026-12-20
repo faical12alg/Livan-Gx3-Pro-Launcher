@@ -14,21 +14,10 @@ android {
         versionCode = 1
         versionName = "0.1.0"
     }
-    signingConfigs {
-        create("debugConfig") {
-            storeFile = file("${rootDir}/debug.keystore")
-            storePassword = "android"
-            keyAlias = "androiddebugkey"
-            keyPassword = "android"
-        }
-    }
     buildTypes {
         release {
             isMinifyEnabled = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"))
-        }
-        debug {
-            signingConfig = signingConfigs.getByName("debugConfig")
         }
     }
     compileOptions {
